@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="'Comic Sans MS','Comic Neue','Chalkboard SE',cursive">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E86C1"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A085"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E44AD"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E67E22"/></marker>
+</defs>
+<rect width="1200" height="680" rx="24" fill="#EAF6FF"/>
+<path d="M0 590 H1200 V656 Q1200 680 1176 680 H24 Q0 680 0 656 Z" fill="#A9DFBF"/>
+<text x="600.0" y="46" font-size="30" fill="#2C3E50" text-anchor="middle" font-weight="bold">How the master board fits together</text>
+<polygon points="130,320 180,320 220,590 90,590" fill="#FFE98A" opacity="0.55"/><rect x="62" y="260" width="14" height="330" fill="#8395A7" stroke="#2C3E50" stroke-width="3"/><rect x="76" y="290" width="60" height="9" fill="#8395A7" stroke="#2C3E50" stroke-width="3"/><rect x="120" y="290" width="72" height="30" rx="12" fill="#FFD54A" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><circle cx="151.0" cy="302.8" r="2.5" fill="#2C3E50"/><circle cx="161.0" cy="302.8" r="2.5" fill="#2C3E50"/><path d="M151.0 307.7 Q156 312.6 161.0 307.7" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/><g transform="rotate(-20 70 245)"><rect x="30" y="230" width="80" height="22" rx="4" fill="#5DADE2" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/></g>
+<line x1="190" y1="380" x2="190" y2="340" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="336" r="6" fill="#E74C3C" stroke="#2C3E50" stroke-width="2"/><rect x="170" y="380" width="90" height="70" rx="14" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><circle cx="208.8" cy="412.4" r="2.5" fill="#2C3E50"/><circle cx="221.2" cy="412.4" r="2.5" fill="#2C3E50"/><path d="M208.8 418.3 Q215 424.2 221.2 418.3" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="300" y="560" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">Street lights +</text>
+<text x="300" y="582" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">LoRaWAN gateway</text>
+<rect x="40" y="66" width="150" height="100" rx="14" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="52" y="78" width="126" height="64" rx="6" fill="#D6EAF8" stroke="#2C3E50" stroke-width="2"/>
+<circle cx="108.3" cy="107.1" r="2.5" fill="#2C3E50"/><circle cx="121.7" cy="107.1" r="2.5" fill="#2C3E50"/><path d="M108.3 113.6 Q115 120.1 121.7 113.6" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="115" y="190" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="normal">You + customers, anywhere</text>
+<rect x="470" y="250" width="190" height="170" rx="14" fill="#D5D8DC" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="535" y="320" width="60" height="100" rx="6" fill="#A0522D" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="583" cy="372" r="5" fill="#F4D03F" stroke="#2C3E50" stroke-width="2"/>
+<circle cx="558.8" cy="282.4" r="2.5" fill="#2C3E50"/><circle cx="571.2" cy="282.4" r="2.5" fill="#2C3E50"/><path d="M558.8 288.3 Q565 294.2 571.2 288.3" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="565" y="448" font-size="20" fill="#2C3E50" text-anchor="middle" font-weight="bold">VPS = the doorway</text>
+<text x="565" y="472" font-size="15" fill="#2C3E50" text-anchor="middle" font-weight="normal">fixed public address</text>
+<text x="565" y="492" font-size="15" fill="#2C3E50" text-anchor="middle" font-weight="normal">stores nothing · nightly backup</text>
+<line x1="265" y1="400" x2="462" y2="360" stroke="#2E86C1" stroke-width="4" stroke-linecap="round" marker-end="url(#ab)"/>
+<text x="360" y="362" font-size="15" fill="#2E86C1" text-anchor="middle" font-weight="normal">MQTT/TLS</text>
+<line x1="195" y1="130" x2="470" y2="290" stroke="#8E44AD" stroke-width="4" stroke-linecap="round" marker-end="url(#ap)"/>
+<text x="345" y="205" font-size="15" fill="#8E44AD" text-anchor="middle" font-weight="normal">HTTPS</text>
+<rect x="660" y="318" width="250" height="44" rx="22" fill="#F9E79F" stroke="#2C3E50" stroke-width="3"/>
+<line x1="680" y1="340" x2="890" y2="340" stroke="#B7950B" stroke-width="3" stroke-dasharray="12 10"/>
+<text x="785" y="300" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="bold">WireGuard tunnel</text>
+<text x="785" y="390" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">the Pi dials out:</text>
+<text x="785" y="408" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">no router changes,</text>
+<text x="785" y="426" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">no fixed home IP needed</text>
+<polygon points="900,250 1050,150 1200,250" fill="#E74C3C" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round" transform="translate(-20,0)"/>
+<rect x="900" y="248" width="260" height="262" rx="6" fill="#FDEBD0" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="960" y="262" width="120" height="80" rx="10" fill="#58D68D" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><rect x="970" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="982" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="994" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="1006" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="1018" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="1030" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="1042" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><rect x="1054" y="268" width="7" height="7" fill="#F4D03F" stroke="#2C3E50" stroke-width="1.5"/><circle cx="1013.3" cy="307.1" r="2.5" fill="#2C3E50"/><circle cx="1026.7" cy="307.1" r="2.5" fill="#2C3E50"/><path d="M1013.3 313.6 Q1020.0 320.1 1026.7 313.6" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1030" y="370" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="bold">Pi at home = MASTER</text>
+<text x="915" y="398" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">• customer dashboards</text>
+<text x="915" y="420" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">• MQTT broker (Mosquitto)</text>
+<text x="915" y="442" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">• database: all the data</text>
+<text x="915" y="464" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">• master board (health)</text>
+<rect x="915" y="480" width="54" height="22" rx="4" fill="#85929E" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><text x="942" y="497" font-size="13" fill="#FDFEFE" text-anchor="middle" font-weight="normal">SSD</text>
+<rect x="985" y="480" width="60" height="22" rx="4" fill="#F5B041" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><text x="1015" y="497" font-size="13" fill="#2C3E50" text-anchor="middle" font-weight="normal">UPS</text>
+<rect x="1060" y="480" width="84" height="22" rx="4" fill="#AED6F1" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><text x="1102" y="497" font-size="13" fill="#2C3E50" text-anchor="middle" font-weight="normal">backup</text>
+<g transform="translate(1030,118) scale(0.85)"><path d="M-90 30 Q-120 30 -118 2 Q-116 -26 -84 -24 Q-78 -62 -36 -58 Q-14 -86 22 -70 Q52 -88 74 -56 Q112 -56 110 -20 Q132 -4 116 22 Q106 34 86 30 Z" fill="#FFF3CD" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/></g>
+<circle cx="996" cy="108" r="12" fill="#F39C12" stroke="#2C3E50" stroke-width="3"/><rect x="1006" y="104" width="34" height="8" fill="#F39C12" stroke="#2C3E50" stroke-width="2.5"/>
+<text x="1070" y="108" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">Google</text>
+<text x="1040" y="132" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">Firebase Auth: logins only</text>
+<line x1="1030" y1="160" x2="1030" y2="236" stroke="#E67E22" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8" marker-start="url(#ao)" marker-end="url(#ao)"/>
+<text x="600.0" y="640" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="normal">Logins come from Google. Everything else lives on the Pi. The VPS only opens the door.</text>
+</svg>

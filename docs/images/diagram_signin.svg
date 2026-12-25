@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="'Comic Sans MS','Comic Neue','Chalkboard SE',cursive">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E86C1"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A085"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E44AD"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E67E22"/></marker>
+</defs>
+<rect width="1200" height="470" rx="24" fill="#FEF9E7"/>
+<text x="600.0" y="50" font-size="28" fill="#2C3E50" text-anchor="middle" font-weight="bold">Turn on Google sign-in in 4 steps</text>
+<rect x="40" y="90" width="250" height="250" rx="14" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="70" cy="120" r="20" fill="#F39C12" stroke="#2C3E50" stroke-width="3"/><text x="70" y="128" font-size="22" fill="#2C3E50" text-anchor="middle" font-weight="bold">1</text>
+<rect x="80" y="150" width="170" height="120" rx="8" fill="#D6EAF8" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<line x1="80" y1="172" x2="250" y2="172" stroke="#2C3E50" stroke-width="2"/>
+<circle cx="94" cy="161" r="4" fill="#E74C3C"/>
+<circle cx="108" cy="161" r="4" fill="#E74C3C"/>
+<circle cx="122" cy="161" r="4" fill="#E74C3C"/>
+<circle cx="165" cy="222" r="26" fill="#BFC9CA" stroke="#2C3E50" stroke-width="3" stroke-dasharray="9 5"/><circle cx="165" cy="222" r="10" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3"/>
+<text x="165" y="372" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="bold">Firebase console</text>
+<text x="165" y="396" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">Project settings → Your apps</text>
+<line x1="294" y1="215" x2="326" y2="215" stroke="#E67E22" stroke-width="4" stroke-linecap="round" marker-end="url(#ao)"/>
+<rect x="330" y="90" width="250" height="250" rx="14" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="360" cy="120" r="20" fill="#F39C12" stroke="#2C3E50" stroke-width="3"/><text x="360" y="128" font-size="22" fill="#2C3E50" text-anchor="middle" font-weight="bold">2</text>
+<rect x="400" y="150" width="110" height="140" rx="8" fill="#F0B27A" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<rect x="430" y="142" width="50" height="18" rx="4" fill="#85929E" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<line x1="415" y1="185" x2="485" y2="185" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/>
+<line x1="415" y1="207" x2="470" y2="207" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/>
+<line x1="415" y1="229" x2="495" y2="229" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/>
+<line x1="415" y1="251" x2="460" y2="251" stroke="#2C3E50" stroke-width="4" stroke-linecap="round"/>
+<text x="455" y="372" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="bold">Copy firebaseConfig</text>
+<text x="455" y="396" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">apiKey, authDomain, ...</text>
+<line x1="584" y1="215" x2="616" y2="215" stroke="#E67E22" stroke-width="4" stroke-linecap="round" marker-end="url(#ao)"/>
+<rect x="620" y="90" width="250" height="250" rx="14" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="650" cy="120" r="20" fill="#F39C12" stroke="#2C3E50" stroke-width="3"/><text x="650" y="128" font-size="22" fill="#2C3E50" text-anchor="middle" font-weight="bold">3</text>
+<rect x="665" y="155" width="160" height="28" rx="6" fill="#EBF5FB" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<rect x="665" y="195" width="160" height="28" rx="6" fill="#EBF5FB" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<rect x="665" y="235" width="160" height="28" rx="6" fill="#EBF5FB" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<rect x="665" y="278" width="90" height="30" rx="8" fill="#2E86C1" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/><text x="710" y="299" font-size="15" fill="#FDFEFE" text-anchor="middle" font-weight="normal">Fill in</text>
+<text x="745" y="372" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="bold">Paste → Fill in</text>
+<text x="745" y="396" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">Settings page of the board</text>
+<line x1="874" y1="215" x2="906" y2="215" stroke="#E67E22" stroke-width="4" stroke-linecap="round" marker-end="url(#ao)"/>
+<rect x="910" y="90" width="250" height="250" rx="14" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="940" cy="120" r="20" fill="#F39C12" stroke="#2C3E50" stroke-width="3"/><text x="940" y="128" font-size="22" fill="#2C3E50" text-anchor="middle" font-weight="bold">4</text>
+<circle cx="965" cy="165" r="12" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M959 165 l4 5 l8 -10" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="986" y="171" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">key accepted</text>
+<circle cx="965" cy="199" r="12" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M959 199 l4 5 l8 -10" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="986" y="205" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">project matches</text>
+<circle cx="965" cy="233" r="12" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M959 233 l4 5 l8 -10" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="986" y="239" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">domain allowed</text>
+<circle cx="965" cy="267" r="12" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M959 267 l4 5 l8 -10" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="986" y="273" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="normal">Google sign-in on</text>
+<text x="1035" y="372" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="bold">Test connection</text>
+<text x="1035" y="396" font-size="14" fill="#2C3E50" text-anchor="middle" font-weight="normal">then Save</text>
+<text x="600.0" y="445" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">Anything wrong shows a red ✗ with how to fix it, plus Google's own reply.</text>
+</svg>

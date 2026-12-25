@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="'Comic Sans MS','Comic Neue','Chalkboard SE',cursive">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E86C1"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16A085"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E44AD"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E67E22"/></marker>
+</defs>
+<rect width="1200" height="560" rx="24" fill="#EAF6FF"/>
+<text x="600.0" y="50" font-size="28" fill="#2C3E50" text-anchor="middle" font-weight="bold">The master board sees health, not customer data</text>
+<rect x="60" y="90" width="620" height="360" rx="20" fill="#34495E" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="80" y="110" width="580" height="290" rx="10" fill="#F4F6F7" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<rect x="100" y="130" width="170" height="110" rx="12" fill="#FDFEFE" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="130" cy="162" r="16" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M122 162 l6 7 l11 -13" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="156" y="168" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="bold">Dashboards</text>
+<text x="120" y="210" font-size="17" fill="#2C3E50" text-anchor="start" font-weight="normal">2 running</text>
+<rect x="285" y="130" width="170" height="110" rx="12" fill="#FDFEFE" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="315" cy="162" r="16" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M307 162 l6 7 l11 -13" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341" y="168" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="bold">MQTT broker</text>
+<text x="305" y="210" font-size="17" fill="#2C3E50" text-anchor="start" font-weight="normal">4 gateways</text>
+<rect x="470" y="130" width="170" height="110" rx="12" fill="#FDFEFE" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="500" cy="162" r="16" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M492 162 l6 7 l11 -13" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="526" y="168" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="bold">Pi</text>
+<text x="490" y="210" font-size="17" fill="#2C3E50" text-anchor="start" font-weight="normal">CPU 18 %</text>
+<rect x="100" y="260" width="170" height="110" rx="12" fill="#FDFEFE" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="130" cy="292" r="16" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M122 292 l6 7 l11 -13" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="156" y="298" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="bold">VPS doorway</text>
+<text x="120" y="340" font-size="17" fill="#2C3E50" text-anchor="start" font-weight="normal">tunnel up</text>
+<rect x="285" y="260" width="170" height="110" rx="12" fill="#FDFEFE" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="315" cy="292" r="16" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M307 292 l6 7 l11 -13" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="341" y="298" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="bold">Google sign-in</text>
+<text x="305" y="340" font-size="17" fill="#2C3E50" text-anchor="start" font-weight="normal">working</text>
+<rect x="470" y="260" width="170" height="110" rx="12" fill="#FDFEFE" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="500" cy="292" r="16" fill="#58D68D" stroke="#2C3E50" stroke-width="2"/><path d="M492 292 l6 7 l11 -13" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="526" y="298" font-size="15" fill="#2C3E50" text-anchor="start" font-weight="bold">Backups</text>
+<text x="490" y="340" font-size="17" fill="#2C3E50" text-anchor="start" font-weight="normal">last night</text>
+<rect x="330" y="450" width="80" height="40" fill="#34495E"/><rect x="260" y="488" width="220" height="16" rx="8" fill="#34495E"/>
+
+<text x="370" y="535" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="normal">running? how fast? how many lights report? any alarms?</text>
+<rect x="780" y="170" width="340" height="230" rx="14" fill="#D7BDE2" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<path d="M915 170 v-40 a35 35 0 0 1 70 0 v40" fill="none" stroke="#2C3E50" stroke-width="10"/>
+<rect x="895" y="160" width="110" height="80" rx="10" fill="#F4D03F" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="950" cy="192" r="9" fill="#2C3E50"/><rect x="946" y="196" width="8" height="22" fill="#2C3E50"/>
+<text x="950" y="278" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">customer names</text>
+<text x="950" y="306" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">light names + places</text>
+<text x="950" y="334" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">readings</text>
+<text x="950" y="362" font-size="17" fill="#2C3E50" text-anchor="middle" font-weight="normal">lamp ON / OFF</text>
+<text x="950" y="440" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="normal">stays inside each customer's</text>
+<text x="950" y="462" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="normal">own dashboard</text>
+<path d="M730 110 h190 a18 18 0 0 1 18 18 v34 a18 18 0 0 1 -18 18 h-150 l-30 26 l6 -26 h-16 a18 18 0 0 1 -18 -18 v-34 a18 18 0 0 1 18 -18 z" fill="#FDFEFE" stroke="#2C3E50" stroke-width="3" transform="translate(-30,-30)"/>
+<text x="795" y="130" font-size="22" fill="#C0392B" text-anchor="middle" font-weight="bold">No peeking!</text>
+<text x="600.0" y="558" font-size="1" fill="#2C3E50" text-anchor="middle" font-weight="normal"></text>
+</svg>

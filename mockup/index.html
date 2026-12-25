@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Lighting master board (mockup)</title>
+<meta name="claude:search" content="Clickable mockup of a street-light fleet platform: a sign-in screen, a master health board that watches several customer dashboards: their health, the shared MQTT broker, the servers, Google sign-in and events. Dark sidebar, white cards, sample data only.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap">
+<style>
+:root {
+  --page: #f1f5f9; --surface: #fff; --ink: #0f172a; --ink2: #475569; --line: #e2e8f0; --axis: #b6c2d1;
+  --side: #0f172a; --side-ink: #cbd5e1; --side-active: #1e293b; --brand: #09a4d7; --brand-strong: #0077a8;
+  --good: #0aac23; --good-text: #006c10; --warn: #fbb315; --crit: #dc3c3d; --shadow: 0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 "Fira Sans", system-ui, sans-serif; color: var(--ink); background: var(--page); display: flex; min-height: 100vh; }
+code, .mono { font-family: "Fira Code", Consolas, monospace; font-size: 13px; }
+button, select, input { font: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+nav { width: 250px; flex: none; background: var(--side); color: var(--side-ink); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+.word { font-size: 26px; font-weight: 700; color: #fff; } .word b { color: var(--brand); margin-left: 4px; } .word.dark { color: var(--ink); }
+.brand { padding: 22px 20px 14px; } .brand img { width: 170px; display: block; }
+.brand small { display: block; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; margin-top: 6px; color: #94a3b8; }
+.role { margin: 6px 20px 14px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; align-self: flex-start; }
+.role.master { background: #fde68a; color: #713f12; } .role.user { background: #bae6fd; color: #075985; }
+nav a { display: flex; align-items: center; gap: 12px; padding: 11px 20px; color: var(--side-ink); text-decoration: none; border-left: 4px solid transparent; }
+nav a:hover { background: var(--side-active); color: #fff; }
+nav a[aria-current="page"] { background: var(--side-active); color: #fff; font-weight: 600; border-left-color: var(--brand); }
+nav a .n { margin-left: auto; background: var(--crit); color: #fff; border-radius: 999px; font-size: 12px; padding: 0 8px; }
+nav svg { width: 20px; height: 20px; flex: none; }
+.navfoot { margin-top: auto; padding: 16px 20px; font-size: 13px; border-top: 1px solid #1e293b; }
+
+main { flex: 1; min-width: 0; padding: 0 32px 48px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.top h1 { font-size: 24px; margin: 0; margin-right: auto; }
+.viewas { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; box-shadow: var(--shadow); }
+.viewas label { white-space: nowrap; font-size: 13px; color: var(--ink2); }
+.viewas select { border: 0; background: transparent; font-weight: 600; color: var(--ink); max-width: 280px; }
+.mocknote { font-size: 12px; color: #92400e; background: #fef3c7; padding: 4px 10px; border-radius: 999px; }
+
+.grid { display: grid; gap: 20px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 20px; }
+.tile, .card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.tile { padding: 16px 18px; } .tile b { display: block; font-size: 28px; line-height: 1.2; } .tile span { color: var(--ink2); font-size: 13px; }
+.card { padding: 18px 20px; margin-bottom: 20px; overflow-x: auto; }
+.card h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+.card h2 .sp { margin-left: auto; }
+.two { grid-template-columns: 1.4fr 1fr; }
+p.help { color: var(--ink2); margin: 0 0 14px; font-size: 14px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink2); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.mono { white-space: nowrap; }
+td small { display: block; color: var(--ink2); font-size: 12px; }
+
+.dot { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--axis)); }
+.dot.on { --c: var(--good); } .dot.off { --c: var(--axis); } .dot.alarm { --c: var(--crit); } .dot.dis { --c: #0f172a; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e2e8f0; color: #334155; white-space: nowrap; }
+.pill.admin { background: #fde68a; color: #713f12; } .pill.owner { background: #bae6fd; color: #075985; } .pill.viewer { background: #e2e8f0; }
+.pill.susp { background: #fee2e2; color: #991b1b; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; min-height: 34px; white-space: nowrap; }
+.btn:hover { background: #f8fafc; border-color: var(--axis); }
+.btn.primary { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: #005f87; }
+.btn.danger { color: #b91c1c; } .btn.sm { padding: 3px 10px; min-height: 30px; font-size: 13px; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+select.inline { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--surface); max-width: 220px; }
+
+.form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.form label { display: flex; flex-direction: column; font-size: 13px; color: var(--ink2); gap: 4px; }
+.form input, .form select { border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; min-width: 220px; color: var(--ink); background: var(--surface); }
+.msg { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; display: none; }
+.msg.show { display: block; } .msg.ok { background: #dcfce7; color: #14532d; } .msg.err { background: #fee2e2; color: #7f1d1d; } .msg.info { background: #e0f2fe; color: #0c4a6e; }
+.hint { font-size: 13px; color: var(--ink2); margin-top: 10px; }
+.hint code { background: #f1f5f9; padding: 1px 6px; border-radius: 6px; cursor: pointer; }
+
+.kv { display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; font-size: 14px; }
+.kv dt { color: var(--ink2); } .kv dd { margin: 0; }
+.log li { padding: 8px 0; border-bottom: 1px solid var(--line); list-style: none; font-size: 14px; }
+.log { padding: 0; margin: 0; } .log li:last-child { border: 0; } .log time { color: var(--ink2); font-size: 12px; margin-right: 8px; }
+.signin { position: fixed; inset: 0; z-index: 10; background: linear-gradient(135deg, #0f172a, #0c4a6e); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.signin[hidden] { display: none; }
+.sbox { background: var(--surface); border-radius: 16px; padding: 28px 30px; width: min(400px, 100%); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.sbox h1 { margin: 6px 0 0; font-size: 24px; } .sbox .help { margin: 0; }
+.sbox label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink2); }
+.sbox input { border: 1px solid var(--axis); border-radius: 8px; padding: 10px 12px; color: var(--ink); }
+.gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border: 1px solid var(--axis); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; color: #1f1f1f; }
+.gbtn:hover { background: #f8fafc; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--ink2); font-size: 13px; } .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.forgot { font-size: 13px; color: var(--brand-strong); align-self: center; }
+.sbox .hint code { cursor: pointer; }
+.navfoot a { color: #93c5fd; }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .three .kv { grid-template-columns: 110px minmax(0, 1fr); } .kv dd { min-width: 0; overflow-wrap: anywhere; }
+.dot.warn { --c: var(--warn); }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 8px; }
+.bars div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.bars span { width: 100%; background: var(--brand); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bars small { font-size: 11px; color: var(--ink2); }
+.meter { height: 8px; background: #e2e8f0; border-radius: 99px; margin: 6px 0 2px; overflow: hidden; } .meter span { display: block; height: 100%; background: var(--brand-strong); }
+.gw { border-top: 1px solid var(--line); padding: 14px 0; } .gw:first-of-type { border-top: 0; }
+.linkbtn { border: 0; background: none; color: var(--brand-strong); text-decoration: underline; cursor: pointer; padding: 4px 0; min-height: 28px; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 20; opacity: 0; pointer-events: none; transition: opacity .2s; } #toast.show { opacity: 1; }
+.tile .dot { font-size: 18px; font-weight: 700; display: flex; margin-bottom: 4px; }
+.steps { margin: 0 0 14px; padding-left: 20px; color: var(--ink2); font-size: 14px; } .steps li { margin: 4px 0; } .steps b { color: var(--ink); }
+.paste { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink2); }
+.paste textarea { font: 13px/1.5 "Fira Code", Consolas, monospace; border: 1px solid var(--axis); border-radius: 8px; padding: 10px; resize: vertical; color: var(--ink); }
+.fbform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.fbform label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink2); }
+.fbform input { border: 1px solid var(--axis); border-radius: 8px; padding: 9px 10px; font-size: 14px; color: var(--ink); }
+.rh { font-size: 15px; margin: 20px 0 8px; }
+.checks { list-style: none; padding: 0; margin: 0 0 10px; } .checks li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.checks li > b { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; }
+.checks .ok > b { background: var(--good); } .checks .warn > b { background: var(--warn); color: #3b2a00; } .checks .err > b { background: var(--crit); }
+.checks small { display: block; color: var(--ink2); font-size: 13px; } .checks .fix { color: var(--brand-strong); }
+.raw { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; font-size: 12px; overflow-x: auto; max-height: 260px; }
+details summary { cursor: pointer; font-size: 13px; color: var(--ink2); }
+.flow { font-family: "Fira Code", monospace; font-size: 12.5px; background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; white-space: pre; line-height: 1.6; }
+
+dialog { border: 0; border-radius: 14px; padding: 22px 24px; width: min(440px, 92vw); box-shadow: 0 20px 50px rgba(15,23,42,.3); }
+dialog::backdrop { background: rgba(15,23,42,.45); }
+dialog h3 { margin: 0 0 14px; } dialog .form { flex-direction: column; align-items: stretch; } dialog .form input, dialog .form select { min-width: 0; }
+.secret { font-family: "Fira Code", monospace; background: #f1f5f9; padding: 10px; border-radius: 8px; word-break: break-all; }
+
+@media (max-width: 1200px) { .three { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  body { flex-direction: column; }
+  nav { width: auto; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .brand { padding: 12px 16px; } .brand img { width: 120px; } .brand small { display: none; }
+  .navfoot { margin: 0; border: 0; padding: 4px 12px 10px; width: 100%; font-size: 12px; }
+  .role { margin: 0 12px; }
+  #navLinks { display: flex; flex-wrap: wrap; width: 100%; }
+  nav a { padding: 8px 10px; gap: 6px; font-size: 14px; border-left: 0; border-bottom: 3px solid transparent; }
+  .viewas { width: 100%; } .viewas select { max-width: none; flex: 1; min-width: 0; width: 100%; }
+  nav a[aria-current="page"] { border-bottom-color: var(--brand); }
+  main { padding: 0 14px 40px; } .two, .three, .fbform { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="signin" class="signin">
+  <form class="sbox" id="signinForm">
+    <div class="word dark">Smart<b>Lighting</b></div>
+    <h1>Sign in</h1><p class="help">Master board</p>
+    <button type="button" class="gbtn" id="googleBtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</button>
+    <div class="or"><span>or</span></div>
+    <label>Email<input id="siEmail" type="email" autocomplete="username" required></label>
+    <label>Password<input id="siPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" style="width:100%;min-height:44px">Sign in</button>
+    <a href="#" class="forgot" id="forgot">Forgot password?</a>
+    <div class="msg" id="siMsg" role="status"></div>
+    <p class="hint">Sign-in by Google Firebase. Mockup: any password works. Only master admins can open this board: try <code data-email="admin@lighting.example">admin@lighting.example</code>, or <code data-email="viewer@fleet-a.example">viewer@fleet-a.example</code> to see a customer refused.</p>
+  </form>
+</div>
+<nav aria-label="Main">
+  <div class="brand"><div class="word">Smart<b>Lighting</b></div><small>Fleet platform</small></div>
+  <span class="role" id="roleBadge"></span>
+  <div id="navLinks"></div>
+  <div class="navfoot" id="navFoot"></div>
+</nav>
+<main>
+  <div class="top">
+    <h1 id="title"></h1>
+    <span class="mocknote">Mockup · sample data · nothing is saved</span>
+  </div>
+  <div id="page"></div>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+// ---- sample data (all invented) ----
+const HOST = "lights.example.com", PORT = 8884;
+const ADMIN = "admin@lighting.example";
+const S = {
+  // the customer-facing dashboards the master watches; each keeps its own logins, lights and data
+  boards: [
+    { id: "a", name: "Fleet A Lighting", addr: "dashboard A · port 8096", ver: "1.0", resp: 42, up: true, users: 3 },
+    { id: "fleetb", name: "Fleet B Lighting", addr: "dashboard B · port 8098", ver: "1.0", resp: 38, up: true, users: 2 },
+  ],
+  logins: [ // gateway MQTT logins on the shared broker, and the dashboard each one feeds
+    { name: "fleeta-gw-01", board: "a", state: "on", last: "2 min ago", today: 1152 },
+    { name: "fleeta-gw-02", board: "a", state: "on", last: "1 min ago", today: 864 },
+    { name: "fleetb-gw-01", board: "fleetb", state: "on", last: "1 min ago", today: 2304 },
+    { name: "fleetb-gw-02", board: "fleetb", state: "off", last: "today 03:14", today: 96 },
+  ],
+  lights: { a: { total: 9, online: 9, alarms: 1 }, fleetb: { total: 8, online: 7, alarms: 1 } }, // counts only
+  events: [
+    { t: "09:05", what: "Gateway fleeta-gw-01 connected", sev: "ok" },
+    { t: "03:14", what: "Gateway fleetb-gw-02 disconnected", sev: "warn" },
+    { t: "02:00", what: "Nightly backup on the Pi finished (3.2 MB)", sev: "ok" },
+    { t: "Yesterday 18:02", what: "5 failed sign-ins on one account (Google protection slowed them down)", sev: "warn" },
+    { t: "Yesterday 11:30", what: "Fleet B Lighting restarted after an update (version 1.0)", sev: "ok" },
+  ],
+  mqttHours: [410, 395, 402, 388, 375, 401, 440, 455, 430, 412, 398, 404], // messages per hour, last 12 h
+};
+let page = "overview";
+// Google Firebase settings (in the real board: saved on the Pi)
+const FB = { apiKey: "", authDomain: "", projectId: "", appId: "", state: "none", tested: "", checks: [], raw: "" };
+const fbState = () => ({ none: '<span class="dot off">Not set up</span>', ok: '<span class="dot on">Working</span>', warn: '<span class="dot warn">Working, see warnings</span>', err: '<span class="dot alarm">Error</span>' }[FB.state]);
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const board = (id) => S.boards.find((b) => b.id === id);
+const loginDot = { on: '<span class="dot on">Connected</span>', off: '<span class="dot off">Not connected</span>' };
+const ok = (t) => `<span class="dot on">${t}</span>`;
+const toast = (t) => { let e = $("#toast"); if (!e) { e = document.createElement("div"); e.id = "toast"; e.setAttribute("role", "status"); document.body.append(e); } e.textContent = t; e.className = "show"; clearTimeout(toast.t); toast.t = setTimeout(() => (e.className = ""), 2600); };
+
+const ICON = {
+  overview: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+  boards: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>',
+  mqtt: '<path d="M4 9a12 12 0 0 1 16 0M7 12.5a7 7 0 0 1 10 0M10 16a2.5 2.5 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/>',
+  servers: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  events: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+};
+const NAV = [["overview", "Health"], ["boards", "Dashboards"], ["mqtt", "MQTT broker"], ["servers", "Servers"], ["events", "Events"], ["settings", "Settings"]];
+const TITLES = Object.fromEntries(NAV);
+
+// ---- health of each dashboard, from status and counts only ----
+function health(b) {
+  const lg = S.logins.filter((l) => l.board === b.id), L = S.lights[b.id], conn = lg.filter((l) => l.state === "on").length;
+  const h = !b.up ? ["alarm", "Down"] : lg.length && !conn ? ["alarm", "No gateway"] : conn < lg.length || L.online < L.total ? ["warn", "Attention"] : ["on", "Healthy"];
+  return { lg, L, conn, h };
+}
+const hBadge = ([c, t]) => `<span class="dot ${c}">${t}</span>`;
+const privacy = `<p class="help">Customers keep using their own dashboards (A, B). The master board only checks that each one is <b>healthy</b>: running, gateways connected, lights reporting. It shows no light names, places, readings or lamp control.</p>`;
+const boardsTable = () => `<table><thead><tr><th>Dashboard</th><th>Health</th><th>Gateways connected</th><th>Lights reporting</th><th>Lights with alarms</th><th>Response</th></tr></thead><tbody>
+  ${S.boards.map((b) => { const x = health(b); return `<tr><td>${esc(b.name)}<small>${esc(b.addr)}</small></td><td>${hBadge(x.h)}</td><td>${x.conn} of ${x.lg.length}</td><td>${x.L.online} of ${x.L.total}</td><td>${x.L.alarms || "—"}</td><td>${b.up ? b.resp + " ms" : "—"}</td></tr>`; }).join("")}</tbody></table>`;
+const bars = (vals, label) => { const m = Math.max(...vals); return `<div class="bars" role="img" aria-label="${label}">${vals.map((v, i) => `<div title="${v} messages"><span style="height:${Math.round((v / m) * 100)}%"></span><small>${i === vals.length - 1 ? "now" : `-${vals.length - 1 - i}h`}</small></div>`).join("")}</div>`; };
+const evLi = (e) => `<li><time>${e.t}</time><span class="dot ${e.sev === "ok" ? "on" : "warn"}"></span> ${esc(e.what)}</li>`;
+
+function pOverview() {
+  const conn = S.logins.filter((l) => l.state === "on").length, hs = S.boards.map((b) => health(b).h[1]);
+  return `<div class="grid tiles">
+    <div class="tile">${ok("Running")}<span>Master Pi at home</span></div>
+    <div class="tile">${ok("Running")}<span>MQTT broker · ${conn} of ${S.logins.length} gateways</span></div>
+    <div class="tile">${ok("Up")}<span>VPS doorway · tunnel 18 ms</span></div>
+    <div class="tile">${fbState()}<span>Google sign-in (Firebase)${FB.state === "none" ? ` · <a href="#settings" data-page="settings">set up</a>` : ""}</span></div>
+    <div class="tile">${ok("02:00")}<span>Last backup</span></div>
+  </div>
+  <div class="card"><h2>Dashboards <span class="sp pill">${hs.filter((h) => h === "Healthy").length} healthy · ${hs.filter((h) => h !== "Healthy").length} need attention</span></h2>${privacy}${boardsTable()}</div>
+  <div class="grid two">
+    <div class="card"><h2>MQTT messages per hour</h2><p class="help">All gateways together, last 12 hours.</p>${bars(S.mqttHours, "MQTT messages per hour")}</div>
+    <div class="card"><h2>Latest events</h2><ul class="log">${S.events.slice(0, 5).map(evLi).join("")}</ul></div>
+  </div>
+  <div class="card"><h2>How it is connected</h2><div class="flow">Gateways ──MQTT/TLS ${PORT}─┐
+                           ├─▶ VPS doorway ${HOST} (fixed IP, stores no data)
+Browsers ──HTTPS 443───────┘            ║ tunnel (the Pi connects out)
+                                        ▼
+            Pi at home: MQTT broker · dashboard A · dashboard B · MASTER board · all data on the SSD
+                                        │ sign-in checked by
+                                        ▼
+            Google Firebase (sign-in only)</div></div>`;
+}
+function pBoards() {
+  return `<div class="card"><h2>Dashboards</h2>${privacy}${boardsTable()}</div>
+  <div class="grid two">${S.boards.map((b) => { const x = health(b); return `<div class="card"><h2>${esc(b.name)} ${hBadge(x.h)}</h2><dl class="kv">
+    <dt>Program</dt><dd>${b.up ? ok("Running") : '<span class="dot alarm">Stopped</span>'} · version ${b.ver}</dd><dt>Page response</dt><dd>${b.resp} ms</dd>
+    <dt>Where</dt><dd>${esc(b.addr)}</dd><dt>Gateways</dt><dd>${x.lg.map((l) => `<code>${l.name}</code> ${l.state === "on" ? "✓" : "✗"}`).join(" · ")}</dd>
+    <dt>Lights</dt><dd>${x.L.online} of ${x.L.total} reporting · ${x.L.alarms} with alarms</dd><dt>Sign-in users</dt><dd>${b.users}</dd></dl>
+    <button class="btn sm" data-act="restart" data-id="${b.id}">Restart this dashboard</button></div>`; }).join("")}</div>`;
+}
+function pMqtt() {
+  const conn = S.logins.filter((l) => l.state === "on").length;
+  return `<div class="grid tiles">
+    <div class="tile">${ok("Running")}<span>Broker (Mosquitto) on the Pi</span></div>
+    <div class="tile"><b>${conn} / ${S.logins.length}</b><span>Gateways connected</span></div>
+    <div class="tile"><b>${Math.round(S.mqttHours.at(-1) / 60)}</b><span>Messages a minute</span></div>
+    <div class="tile"><b>${S.logins.reduce((t, l) => t + l.today, 0)}</b><span>Messages today</span></div>
+    <div class="tile"><b>4 d 6 h</b><span>Running without a restart</span></div>
+  </div>
+  <div class="card"><h2>Gateway connections</h2><p class="help">One broker for every dashboard: <code>${HOST}</code> port <code>${PORT}</code>, TLS. Each gateway login may only use its own topics and feeds one dashboard.</p>
+  <table><thead><tr><th>Gateway login</th><th>Feeds dashboard</th><th>Status</th><th>Last message</th><th>Messages today</th></tr></thead><tbody>
+  ${S.logins.map((l) => `<tr><td class="mono">${esc(l.name)}</td><td>${esc(board(l.board).name)}</td><td>${loginDot[l.state]}</td><td>${l.last}</td><td>${l.today}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="card"><h2>Messages per hour</h2>${bars(S.mqttHours, "MQTT messages per hour")}</div>`;
+}
+function pServers() {
+  const meter = (label, pct, text) => `<dt>${label}</dt><dd><div class="meter"><span style="width:${pct}%"></span></div>${text}</dd>`;
+  return `<div class="grid three">
+    <div class="card"><h2>Master Pi (at home) ${ok("Running")}</h2><p class="help">Runs the broker and all dashboards, and keeps <b>all the data</b>.</p><dl class="kv">
+      ${meter("CPU", 6, "6 %")}${meter("Memory", 14, "1.1 of 8 GB")}${meter("SSD", 14, "32 of 240 GB")}
+      <dt>Data</dt><dd>3.2 MB database · 1.1 GB readings</dd><dt>Temperature</dt><dd>48 °C</dd>
+      <dt>Power</dt><dd>${ok("On mains")} · UPS 100 %</dd><dt>Home internet</dt><dd>${ok("Up")} since 21 Dec</dd><dt>Backup</dt><dd>${ok("02:00")}</dd></dl></div>
+    <div class="card"><h2>VPS doorway ${ok("Up")}</h2><p class="help">Only passes traffic to the Pi. <b>Stores no data</b>, so it stays light.</p><dl class="kv">
+      ${meter("CPU", 3, "3 %")}${meter("Memory", 31, "0.3 of 1 GB")}${meter("Disk", 22, "4.2 of 19 GB")}
+      <dt>Tunnel to Pi</dt><dd>${ok("Up")} · 18 ms</dd><dt>Traffic today</dt><dd>41 MB</dd><dt>Certificate</dt><dd>${ok("Valid")} 61 more days</dd></dl></div>
+    <div class="card"><h2>Google sign-in ${fbState()}</h2><p class="help">Google Firebase checks every sign-in, for all dashboards. Set it up and test it under <a href="#settings" data-page="settings">Settings</a>.</p><dl class="kv">
+      <dt>Project</dt><dd>${FB.projectId ? `<code>${esc(FB.projectId)}</code>` : "—"}</dd><dt>Last test</dt><dd>${FB.tested || "never"}</dd>
+      <dt>Sign-ins today</dt><dd>${FB.state === "none" ? "—" : 14}</dd><dt>Failed sign-ins</dt><dd>${FB.state === "none" ? "—" : "5 (slowed down by Google)"}</dd></dl></div>
+  </div>`;
+}
+function pEvents() { return `<div class="card"><h2>Events</h2><p class="help">Gateways connecting and disconnecting, dashboard restarts, backups, certificates and sign-in problems.</p><ul class="log">${S.events.map(evLi).join("")}</ul></div>`; }
+// ---- Settings: Google Firebase ----
+const FIELDS = [["apiKey", "API key", "AIzaSy…"], ["authDomain", "Auth domain", "your-project.firebaseapp.com"], ["projectId", "Project ID", "your-project"], ["appId", "App ID", "1:123456789:web:abc123"]];
+const mark = { ok: "✓", warn: "!", err: "✗" };
+function pSettings() {
+  return `<div class="card"><h2>Google sign-in (Firebase) <span class="sp">${fbState()}</span></h2>
+  <ol class="steps"><li>Open <b>console.firebase.google.com</b> → your project → ⚙ <b>Project settings</b> → <b>General</b>.</li>
+  <li>Under <b>Your apps</b>, choose the web app (or add one with <b>&lt;/&gt;</b>) → <b>SDK setup and configuration</b> → <b>Config</b>.</li>
+  <li>Copy the whole <code>firebaseConfig</code> block, paste it below and click <b>Fill in</b>. Or type the four values yourself.</li></ol>
+  <label class="paste">Paste the firebaseConfig block<textarea id="fbPaste" rows="6" spellcheck="false" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;AIza…&quot;,&#10;  authDomain: &quot;your-project.firebaseapp.com&quot;,&#10;  projectId: &quot;your-project&quot;,&#10;  …&#10;};"></textarea></label>
+  <div class="acts" style="margin:8px 0 18px"><button class="btn" data-act="fbFill">Fill in</button></div>
+  <form class="fbform" id="fbForm">${FIELDS.map(([k, l, ph]) => `<label>${l}<input id="fb_${k}" class="mono" value="${esc(FB[k])}" placeholder="${ph}" autocomplete="off" spellcheck="false"></label>`).join("")}</form>
+  <div class="acts" style="margin-top:14px"><button class="btn primary" data-act="fbTest">Test connection</button><button class="btn" data-act="fbSave">Save</button></div>
+  <p class="hint">The web API key only names your Firebase project; it is not a password, so it is safe to paste here. The board checks sign-ins with Google's public keys, so no secret key file is needed.</p>
+  <div id="fbResult">${fbResult()}</div></div>`;
+}
+function fbResult() {
+  if (!FB.checks.length) return "";
+  return `<h3 class="rh">Test result · ${esc(FB.tested)}</h3><ul class="checks">${FB.checks.map((c) => `<li class="${c.s}"><b>${mark[c.s]}</b><div><span>${esc(c.name)}</span>${c.msg ? `<small>${esc(c.msg)}</small>` : ""}${c.fix ? `<small class="fix">How to fix: ${esc(c.fix)}</small>` : ""}</div></li>`).join("")}</ul>
+  ${FB.raw ? `<details><summary>Google's reply (for support)</summary><pre class="raw">${esc(FB.raw)}</pre></details>` : ""}`;
+}
+const readForm = () => FIELDS.forEach(([k]) => { const e = $("#fb_" + k); if (e) FB[k] = e.value.trim(); });
+function fbFill() {
+  const got = {};
+  for (const m of $("#fbPaste").value.matchAll(/["']?(\w+)["']?\s*:\s*["']([^"']*)["']/g)) got[m[1]] = m[2];
+  const found = FIELDS.filter(([k]) => got[k]);
+  if (!found.length) return toast("No Firebase values found in the pasted text.");
+  FIELDS.forEach(([k]) => { if (got[k]) $("#fb_" + k).value = got[k]; });
+  toast(`Filled in ${found.length} of ${FIELDS.length} values.`);
+}
+// Google's error reasons → plain words and the fix
+const WHY = {
+  API_KEY_INVALID: ["Google rejected the API key.", "Copy the apiKey again from Project settings → General → Your apps."],
+  CONFIGURATION_NOT_FOUND: ["Sign-in (Authentication) is not turned on in this Firebase project.", "Firebase console → Build → Authentication → Get started."],
+  API_KEY_SERVICE_BLOCKED: ["This API key is not allowed to use Google sign-in.", "Google Cloud console → APIs & Services → Credentials → this key → API restrictions: allow Identity Toolkit API."],
+  API_KEY_HTTP_REFERRER_BLOCKED: ["This API key only works from certain websites.", "Google Cloud console → Credentials → this key → Website restrictions: add the master board's address."],
+  SERVICE_DISABLED: ["The Identity Toolkit API is switched off for this project.", "Google Cloud console → APIs & Services → enable Identity Toolkit API."],
+  OPERATION_NOT_ALLOWED: ["Google sign-in is not enabled.", "Firebase console → Authentication → Sign-in method → Google → Enable."],
+  INVALID_PROVIDER_ID: ["Google sign-in is not enabled.", "Firebase console → Authentication → Sign-in method → Google → Enable."],
+};
+const reasonOf = (j) => (j?.error?.details || []).map((d) => d.reason).find(Boolean) || String(j?.error?.message || "").split(/[ :]/)[0];
+async function google(path, body) {
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/${path}?key=${encodeURIComponent(FB.apiKey)}`,
+    body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  return { okay: r.ok, j };
+}
+async function fbTest() {
+  readForm();
+  const checks = (FB.checks = []), add = (s, name, msg = "", fix = "") => checks.push({ s, name, msg, fix });
+  FB.raw = ""; FB.tested = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+  const fmt = { apiKey: /^AIza[0-9A-Za-z_-]{35}$/, authDomain: /^[a-z0-9.-]+\.[a-z]{2,}$/i, projectId: /^[a-z0-9-]{4,30}$/, appId: /^1:\d+:web:[0-9a-f]+$/ };
+  let bad = 0;
+  for (const [k, l] of FIELDS) {
+    if (!FB[k]) { add("err", `${l} is empty`, "", "Paste the firebaseConfig block and click Fill in, or type it."); bad++; }
+    else if (!fmt[k].test(FB[k])) { const soft = k === "appId"; add(soft ? "warn" : "err", `${l} looks wrong`, `"${FB[k]}" is not the usual shape.`, "Copy it again from Project settings."); if (!soft) bad++; }
+  }
+  if (!bad) add("ok", "All values are filled in and look right");
+  const btn = $('[data-act="fbTest"]'); if (btn) { btn.disabled = true; btn.textContent = "Testing…"; }
+  if (!bad) {
+    try {
+      const a = await google("projects");
+      FB.raw = JSON.stringify(a.j, null, 2).slice(0, 2000);
+      if (!a.okay) { const w = WHY[reasonOf(a.j)] || ["Google answered with an error: " + (a.j?.error?.message || "unknown"), "See Google's reply below."]; add("err", "Google accepts the API key", w[0], w[1]); }
+      else {
+        add("ok", "Google accepts the API key", `Project ${a.j.projectId}`);
+        if (a.j.projectId !== FB.projectId) add("err", "Project ID matches", `Google says this key belongs to "${a.j.projectId}", not "${FB.projectId}".`, "Use the values of one project only.");
+        else add("ok", "Project ID matches");
+        const doms = a.j.authorizedDomains || [];
+        if (doms.includes(HOST)) add("ok", "The board's address may use sign-in", HOST);
+        else add("warn", "The board's address may use sign-in", `${HOST} is not in the project's authorized domains (${doms.join(", ") || "none"}).`, "Firebase console → Authentication → Settings → Authorized domains → Add domain.");
+        const g = await google("accounts:createAuthUri", { providerId: "google.com", continueUri: "https://" + (FB.authDomain || HOST) });
+        if (g.okay && g.j.authUri) add("ok", "Google sign-in is enabled");
+        else {
+          const w = WHY[reasonOf(g.j)] || ["Could not confirm Google sign-in: " + (g.j?.error?.message || "unknown"), "Firebase console → Authentication → Sign-in method → Google."];
+          add("warn", "Google sign-in is enabled", w[0], w[1]);
+          if (!g.okay) FB.raw += "\n\n" + JSON.stringify(g.j, null, 2).slice(0, 1500);
+        }
+      }
+    } catch (e) {
+      const local = location.protocol === "file:" || /^(localhost|127\.|192\.168\.)/.test(location.hostname);
+      add("err", "Reach Google", local ? "Could not reach Google: " + e.message : "This online demo is not allowed to call Google. Open the copy on your PC (mockup/index.html) to test for real; the real board tests from the Pi.", local ? "Check the internet connection, then test again." : "");
+    }
+  }
+  FB.state = checks.some((c) => c.s === "err") ? "err" : checks.some((c) => c.s === "warn") ? "warn" : "ok";
+  S.events.unshift({ t: new Date().toTimeString().slice(0, 5), what: `Google sign-in test: ${{ ok: "working", warn: "working, with warnings", err: "error" }[FB.state]}`, sev: FB.state === "err" ? "warn" : "ok" });
+  render();
+}
+const PAGES = { overview: pOverview, boards: pBoards, mqtt: pMqtt, servers: pServers, events: pEvents, settings: pSettings };
+
+function render() {
+  if (!PAGES[page]) page = "overview";
+  $("#roleBadge").className = "role master"; $("#roleBadge").textContent = "Master board";
+  $("#navLinks").innerHTML = NAV.map(([k, t]) => `<a href="#${k}" data-page="${k}" ${k === page ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${t}</a>`).join("");
+  $("#navFoot").innerHTML = `Signed in as <b>${esc(ADMIN)}</b> · <a href="#" id="signout">Sign out</a>`;
+  $("#title").textContent = TITLES[page];
+  $("#page").innerHTML = PAGES[page]();
+  document.title = `${TITLES[page]} · Master board (mockup)`;
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-page]"); if (a) { e.preventDefault(); page = a.dataset.page; render(); return; }
+  if (e.target.id === "signout") { e.preventDefault(); $("#siMsg").className = "msg"; $("#signin").hidden = false; return; }
+  const b = e.target.closest("button[data-act]");
+  if (b && b.dataset.act === "fbFill") return fbFill();
+  if (b && b.dataset.act === "fbTest") return fbTest();
+  if (b && b.dataset.act === "fbSave") { readForm(); toast("Saved (in the real board: on the Pi)."); return; }
+  if (b && b.dataset.act === "restart") { const x = board(b.dataset.id); S.events.unshift({ t: new Date().toTimeString().slice(0, 5), what: `${x.name} restarted by the master`, sev: "ok" }); toast(`${x.name} restarted`); render(); }
+});
+
+// ---- sign-in screen (Google Firebase in the real system); only master admins may open the master board ----
+const signIn = (email) => { const m = $("#siMsg");
+  if (email.toLowerCase() !== ADMIN) { m.className = "msg show err"; m.textContent = "This account may not open the master board. Customers sign in to their own dashboard."; return; }
+  page = "overview"; $("#signin").hidden = true; render(); };
+$("#signinForm").onsubmit = (e) => { e.preventDefault(); signIn($("#siEmail").value.trim()); };
+$("#googleBtn").onclick = () => signIn(ADMIN);
+$("#forgot").onclick = (e) => { e.preventDefault(); const m = $("#siMsg"); m.className = "msg show info"; m.textContent = "Google Firebase has sent a password-reset link to your email (in the real system)."; };
+document.querySelectorAll("[data-email]").forEach((c) => (c.onclick = () => { $("#siEmail").value = c.dataset.email; $("#siPass").value = "demo"; }));
+render();
+</script>
+</body>
+</html>
